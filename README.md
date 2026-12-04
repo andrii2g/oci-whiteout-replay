@@ -4,16 +4,13 @@ This Go CLI replays three bundled, uncompressed OCI tar layers from base to
 top. It prints the final filesystem tree and explains what each layer did to a
 selected path.
 
-## Run in WSL Docker
+## Run on Linux with Docker
 
-From the repository root in a WSL shell, copy the committed sources into a
-fresh directory under your Linux home and build there. The image build runs
-the Go tests before compiling the CLI.
+With Docker installed on Linux, run these commands from the repository root.
+The image build runs the Go tests and compiles the CLI.
 
 ```sh
-build_dir=$(mktemp -d "$HOME/oci-whiteout-replay.XXXXXX")
-git archive HEAD | tar -xf - -C "$build_dir"
-docker build --tag oci-whiteout-replay "$build_dir"
+docker build --tag oci-whiteout-replay .
 docker run --rm oci-whiteout-replay --path /app/cache/index.txt
 ```
 
